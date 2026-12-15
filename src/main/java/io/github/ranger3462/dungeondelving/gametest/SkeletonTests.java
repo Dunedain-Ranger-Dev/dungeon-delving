@@ -194,7 +194,10 @@ public class SkeletonTests {
     }
 
     /** A raised shield really blocks: a hit from the front does nothing, a hit from behind still lands. */
-    @GameTest(template = ANY_TEMPLATE, timeoutTicks = 60)
+    // A long timeout: the arena's chunk is far off and freshly generated, and the swordsman only starts ticking (and
+    // its shield only comes up) once the chunks around it have been generated too, which can take a few seconds on a
+    // slow CI runner. succeedWhen checks every tick, so a quick run still passes quickly.
+    @GameTest(template = ANY_TEMPLATE, timeoutTicks = 400)
     public static void aRaisedShieldBlocksHitsFromTheFront(GameTestHelper helper) {
         // In its own arena: other tests' clean-ups sweep up mobs near the test grid.
         BlockPos arena = TestArena.away(helper, 6, 100);
